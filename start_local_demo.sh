@@ -27,7 +27,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 COLLECTOR_DIR="$ROOT_DIR/central-collector-machine"
-TRACKER_DIR="$ROOT_DIR/skeleton-tracker-computer"
+TRACKER_DIR="$ROOT_DIR/skeleton-tracker/browser-based"
 RUN_DIR="$ROOT_DIR/.run"
 PID_FILE="$RUN_DIR/start_local_demo.pids"
 source "$ROOT_DIR/scripts/port_guard.sh"

@@ -1,0 +1,23 @@
+{
+  "tracker_id": "cam-1",
+
+  "camera": 2,
+  "resolution": { "width": 1280, "height": 720 },
+  "fourcc": "MJPG",
+  "captureFps": 30,
+
+  "model": "yolo11",
+  "imgsz": 640,
+  "confidence": 0.3,
+  "iou": 0.7,
+  "tracker": "bytetrack.yaml",
+  "device": 0,
+  "half": true,
+  "mirror": false,
+
+  "collector": "ws://localhost:9000",
+  "streamSkeleton": true,
+  "streamRaw": true,
+  "previewWidth": 640,
+  "previewFps": 10
+}

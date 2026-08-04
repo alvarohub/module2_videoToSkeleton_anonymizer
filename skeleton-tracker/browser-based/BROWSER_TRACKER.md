@@ -1,9 +1,13 @@
-# Skeleton Tracker Computer (the camera side)
+# Browser-based tracker
 
-Runs one browser **tracker** per webcam. Each tracker grabs a camera, runs pose
-detection locally (MoveNet 17-pt 2D, or MediaPipe BlazePose 33-pt 3D), draws the
-result on its own canvas, and streams skeleton frames (and optionally raw JPEG
-frames) to the collector hub over WebSocket.
+A **tracker node** flavour: one browser tab per webcam. Each tab grabs a camera,
+runs pose detection locally (MoveNet 17-pt 2D, MediaPipe BlazePose 33-pt 3D, or
+YOLO pose), draws the result on its own canvas, and streams skeleton frames (and
+optionally raw JPEG frames) to the collector hub over WebSocket.
+
+Runs on any laptop or desktop with a webcam. For the GPU/headless flavour see
+[../jetson/JETSON_TRACKER.md](../jetson/JETSON_TRACKER.md); for the system
+overview see the [root README](../../README.md).
 
 ## Contents
 
@@ -13,8 +17,16 @@ frames) to the collector hub over WebSocket.
 | `tracker_server.py`                  | Static file server (+ `POST /api/save-config` to persist `trackers/<id>.json`) |
 | `setup.sh`                           | One-time download of TF.js, MoveNet, and MediaPipe assets (offline-capable)    |
 | `start_trackers.sh`                  | Serve the page and open tracker tabs                                           |
+| `headless_yolo_tracker.py`           | No-browser variant of this node: same `trackers/<id>.json`, YOLO via Python    |
+| `start_trackers_YOLO_headless.sh`    | Launcher for the headless variant                                              |
+| `requirements-headless-yolo.txt`     | Extra Python deps for the headless variant only                                |
 | `trackers/`                          | Per-tracker config files; `example.json` is a documented template              |
 | `lib/`, `model/`, `model-mediapipe/` | Downloaded runtime + model assets                                              |
+
+> The headless variant runs YOLO pose on this machine's CPU/GPU without a
+> browser tab, reusing the same config files. On a Jetson use
+> [../jetson/](../jetson/) instead — it is tuned for that hardware and does not
+> depend on this repo's virtualenv.
 
 ## Install
 
@@ -38,7 +50,7 @@ command -v curl || command -v wget
 
 ```bash
 git clone https://github.com/alvarohub/Distributed_Camera_Pose_Tracking.git
-cd Distributed_Camera_Pose_Tracking/skeleton-tracker-computer
+cd Distributed_Camera_Pose_Tracking/skeleton-tracker/browser-based
 ```
 
 ### 3) Download tracker runtime assets
@@ -155,4 +167,4 @@ persisted with **Save defaults**.
   don't yet write files). The recommended format is NDJSON as the raw log, with
   CSV as a derived export.
 
-Machine-to-machine design notes: [../ARCHITECTURE.md](../ARCHITECTURE.md).
+Machine-to-machine design notes: [../../docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md).

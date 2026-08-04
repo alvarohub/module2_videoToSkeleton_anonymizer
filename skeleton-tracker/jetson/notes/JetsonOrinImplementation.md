@@ -18,7 +18,7 @@ Reference links:
 - NVIDIA Jetson Orin product page:
   <https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/>
 - First-boot validation checklist for Goal A:
-  [skeleton-tracker-computer/targets/jetson-orin/JetsonFirstBoot.md](skeleton-tracker-computer/targets/jetson-orin/JetsonFirstBoot.md)
+  [JetsonFirstBoot.md](JetsonFirstBoot.md)
 
 ## Current strategy (before custom implementation)
 
@@ -60,6 +60,10 @@ Tradeoffs:
 
 Create a Jetson-tuned tracker launcher/process inside this repository, following
 the same transport protocol as existing trackers.
+
+> **This is the path that was taken.** It shipped as `skeleton-tracker/jetson/`
+> — see [../JETSON_TRACKER.md](../JETSON_TRACKER.md). The layout below is the
+> original sketch and differs from what was built.
 
 Candidate layout:
 

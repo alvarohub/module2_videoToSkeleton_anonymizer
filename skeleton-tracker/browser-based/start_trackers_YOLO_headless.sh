@@ -10,7 +10,7 @@
 set -e
 
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT_DIR="$BASE_DIR/.."
+ROOT_DIR="$BASE_DIR/../.."
 cd "$BASE_DIR"
 
 source "$ROOT_DIR/venv.sh"
@@ -23,7 +23,7 @@ then
   echo ""
   echo "Missing optional YOLO headless dependencies. Install once with:"
   echo "  cd \"$ROOT_DIR\""
-  echo "  .venv/bin/python -m pip install -r requirements-headless-yolo.txt"
+  echo "  .venv/bin/python -m pip install -r skeleton-tracker/browser-based/requirements-headless-yolo.txt"
   exit 1
 fi
 

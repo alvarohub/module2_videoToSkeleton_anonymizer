@@ -1,10 +1,15 @@
-# Downloaded by setup.sh — re-run to restore
-skeleton-tracker-computer/lib/
-skeleton-tracker-computer/model/
-skeleton-tracker-computer/model-mediapipe/
-skeleton-tracker-computer/model-yolo/
-skeleton-tracker-computer/*-pose.pt
-skeleton-tracker-computer/*-pose.onnx
+# Downloaded by skeleton-tracker/browser-based/setup.sh — re-run to restore
+skeleton-tracker/browser-based/lib/
+skeleton-tracker/browser-based/model/
+skeleton-tracker/browser-based/model-mediapipe/
+skeleton-tracker/browser-based/model-yolo/
+skeleton-tracker/browser-based/*-pose.pt
+skeleton-tracker/browser-based/*-pose.onnx
+
+# Jetson node: weights are device-specific (build with export_engine.py), logs are session data
+skeleton-tracker/jetson/models/
+skeleton-tracker/jetson/logs/
+skeleton-tracker/jetson/*-pose.pt
 
 # OS
 .DS_Store
@@ -18,7 +23,10 @@ __pycache__/
 *.pyc
 
 # Backups written when the collector saves new tracker defaults
-skeleton-tracker-computer/trackers/*.json.bak
+skeleton-tracker/browser-based/trackers/*.json.bak
 
 # Local upstream study clone (Jetson reference code)
-skeleton-tracker-computer/targets/jetson-orin/upstream/jetson-examples/
+skeleton-tracker/jetson/notes/upstream/
+
+# Runtime state written by start_local_demo.sh
+.run/

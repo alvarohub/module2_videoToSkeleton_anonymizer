@@ -1,7 +1,10 @@
-# Central Collector Machine (the monitor side)
+# Collector hub and GUI (the central computer)
 
-Runs the **hub** and serves the **collector** UI — the single page that monitors
-every connected tracker.
+The **central computer** of the system: runs the hub that routes every message,
+and serves the collector GUI — the single page that monitors and controls every
+connected tracker.
+
+One per installation. For the tracker side see the [root README](../README.md).
 
 ## Contents
 
@@ -53,4 +56,4 @@ Top bar:
   (honored only over localhost; when launched via `start_local_demo.sh` it stops
   the whole demo)
 
-Design notes and message envelopes: [../ARCHITECTURE.md](../ARCHITECTURE.md).
+Design notes and message envelopes: [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).

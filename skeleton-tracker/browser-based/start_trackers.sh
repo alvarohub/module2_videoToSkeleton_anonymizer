@@ -2,7 +2,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # start_trackers.sh — Serve the tracker page and open tracker tabs.
 # Each tab reads its camera + settings from trackers/<id>.json.
-# Run this on a skeleton-tracker-computer.
+# Run this on a machine with the cameras attached.
 #
 # Usage:
 #   ./start_trackers.sh cam-left cam-right                 # open named tracker configs
@@ -13,7 +13,7 @@ set -e
 
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$BASE_DIR"
-source "$BASE_DIR/../scripts/port_guard.sh"
+source "$BASE_DIR/../../scripts/port_guard.sh"
 
 HTTP_PORT=8080
 COLLECTOR_OVERRIDE="${COLLECTOR:-}"

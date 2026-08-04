@@ -26,7 +26,7 @@ try:
 except ImportError as exc:  # pragma: no cover - friendly startup failure
     raise SystemExit(
         "Missing headless YOLO dependencies. From the repo root run:\n"
-        "  .venv/bin/python -m pip install -r requirements-headless-yolo.txt"
+        "  .venv/bin/python -m pip install -r skeleton-tracker/browser-based/requirements-headless-yolo.txt"
     ) from exc
 
 

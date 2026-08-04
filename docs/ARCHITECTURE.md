@@ -1,7 +1,7 @@
 # Architecture
 
 > Status: this design has been implemented. The tracker/hub/collector split
-> described below is live in `skeleton-tracker-computer/` and
+> described below is live in `skeleton-tracker/` and
 > `central-collector-machine/`. See the top-level `README.md` for how to run it.
 > This document is kept as the design rationale and message-format reference.
 
@@ -15,7 +15,7 @@ This keeps the fast part of the system unchanged and puts all networking, contro
 
 ## Machines
 
-### skeleton-tracker-computer
+### The tracker machine
 
 Responsibilities:
 
@@ -27,7 +27,8 @@ Responsibilities:
 
 Current implementation in this repo:
 
-- Browser tracker UI and pose inference in `skeleton-tracker-computer/`.
+- Browser tracker UI and pose inference in `skeleton-tracker/browser-based/`;
+  native GPU inference in `skeleton-tracker/jetson/`.
 - Frames are streamed directly to the hub (`central-collector-machine/hub.py`)
   over WebSocket; no separate per-machine relay is needed.
 

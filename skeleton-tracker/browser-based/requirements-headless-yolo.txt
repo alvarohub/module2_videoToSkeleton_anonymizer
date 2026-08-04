@@ -1,0 +1,6 @@
+# Optional dependencies for headless_yolo_tracker.py (this folder).
+# Install into the project venv from the repo root:
+#   .venv/bin/python -m pip install -r skeleton-tracker/browser-based/requirements-headless-yolo.txt
+-r ../../requirements.txt
+opencv-python>=4.10
+ultralytics>=8.3
