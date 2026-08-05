@@ -41,16 +41,24 @@ changes.
 
 ## Table of Contents
 
-- [Repository layout](#repository-layout)
-- [Quick start](#quick-start)
-  - [One machine (demo)](#one-machine-demo)
-  - [Jetson node](#jetson-node)
-  - [Across machines](#across-machines)
-- [What each script does](#what-each-script-does)
-- [Per-tracker configuration](#per-tracker-configuration)
-  - [Camera discovery](#camera-discovery)
-- [Install](#install)
-- [Reference documents](#reference-documents)
+- [Skeleton Tracker — distributed video → skeleton system](#skeleton-tracker--distributed-video--skeleton-system)
+    - [1. Trackers — one process per camera](#1-trackers--one-process-per-camera)
+    - [2. The central computer — one per installation](#2-the-central-computer--one-per-installation)
+  - [Table of Contents](#table-of-contents)
+  - [Repository layout](#repository-layout)
+  - [Quick start](#quick-start)
+    - [One machine (demo)](#one-machine-demo)
+    - [Jetson node](#jetson-node)
+    - [Across machines](#across-machines)
+  - [What each script does](#what-each-script-does)
+  - [Per-tracker configuration](#per-tracker-configuration)
+    - [Camera discovery](#camera-discovery)
+  - [Install](#install)
+    - [Prerequisites](#prerequisites)
+    - [Clone](#clone)
+    - [One machine](#one-machine)
+    - [Multiple machines](#multiple-machines)
+  - [Reference documents](#reference-documents)
 
 ## Repository layout
 
@@ -66,6 +74,7 @@ changes.
 │   ├── hub.py                       # WS router :9000 + serves the GUI :8090
 │   ├── collector.html/.js/.css      # the GUI (grid of tracker tiles)
 │   ├── start_collector.sh
+│   ├── start_collector.bat          # Windows launcher for the collector hub
 │   └── COLLECTOR_HUB.md             # ▸ implementation details
 │
 ├── skeleton-tracker/                # ── THE TRACKER NODES ──
@@ -133,6 +142,17 @@ On the **central computer**:
 ```bash
 cd central-collector-machine && ./start_collector.sh
 ```
+
+On Windows (Command Prompt):
+
+```bat
+cd central-collector-machine
+start_collector.bat
+```
+
+The Windows launcher uses a pre-existing Python environment and does not create
+or install one. Configure `PYTHON_EXE` in the script (or set
+`COLLECTOR_PYTHON` before running).
 
 On each **browser tracker machine**:
 

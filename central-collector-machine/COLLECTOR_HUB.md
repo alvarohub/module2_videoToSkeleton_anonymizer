@@ -13,12 +13,23 @@ One per installation. For the tracker side see the [root README](../README.md).
 | `hub.py`                                          | WebSocket router on `:9000` **and** static server for the UI on `:8090` |
 | `collector.html`, `collector.js`, `collector.css` | The monitor UI: a grid with one tile per tracker                        |
 | `start_collector.sh`                              | Launch the hub and open the UI                                          |
+| `start_collector.bat`                             | Windows launcher for the hub and UI                                     |
 
 ## Run
 
 ```bash
 ./start_collector.sh
 ```
+
+On Windows (Command Prompt):
+
+```bat
+start_collector.bat
+```
+
+The Windows launcher does not create environments or install dependencies.
+Set `PYTHON_EXE` inside the script (or `COLLECTOR_PYTHON` before running) to
+the interpreter you want to use.
 
 Then point trackers at `ws://<this-machine>:9000`.
 
